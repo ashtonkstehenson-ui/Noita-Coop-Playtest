@@ -1,28 +1,34 @@
-# Noita co-op playtest
+# Noita Co-op · Two-player Campaign playtest
 
-Host a Noita world in its own Windows process and join from a separate player client. This is an unofficial vanilla playtest for people who own Noita on Steam. Each player needs Windows x64 and Steam build **17130612**.
+**[Download Playtest 2 for Windows x64](https://github.com/ashtonkstehenson-ui/Noita-Coop-Playtest/releases/download/v0.1.0-playtest.2/Noita-Coop-Playtest-2-Windows-x64.zip)** · [Release notes](https://github.com/ashtonkstehenson-ui/Noita-Coop-Playtest/releases/tag/v0.1.0-playtest.2) · **[AI installation guide](AI-INSTALL.md)**
 
-## Install
+This unofficial build runs the world separately from the players. Both players need their own Steam installation of Noita for Windows, build **17130612**, and this **75e** kit. Start with a new vanilla Campaign.
 
-1. Download **Noita-Coop-Playtest-1-Windows-x64.zip** from the [playtest release](https://github.com/ashtonkstehenson-ui/Noita-Coop-Playtest/releases/tag/v0.1.0-playtest.1).
-2. Extract both files into the same folder. Open **Noita Recompiler.exe** and click **Install multiplayer**. The installer finds your Steam game, verifies the files, and builds a separate co-op copy on your PC.
-3. Click **Open installed folder**. Your friend follows the same steps on their own computer. The install uses the game files each of you already owns. Downloading a decompilation, Ghidra, or Python is unnecessary.
+### Give this to your friend's AI
 
-## Host and join
+> Install Noita Co-op Playtest 2 (75e) for me as a guest. Follow https://github.com/ashtonkstehenson-ui/Noita-Coop-Playtest/blob/v0.1.0-playtest.2/AI-INSTALL.md and verify the download and installed build. Keep my Steam game, mods and saves intact. Leave me at Join so I can paste the invite myself.
 
-1. The host opens **Server on LAN.cmd** and leaves the world console running. It displays the join code. The default port is **TCP 43121**.
-2. Both players open **Join Server.cmd**, enter different player names, and enter the join code. On the host computer use `127.0.0.1`. On the other computer enter the host's address on your LAN or shared private network. Across the internet, the host can also forward TCP 43121 to their PC and share the public address.
-3. To use a private invite, choose **Host by Invite.cmd**. This requires a broker that both players can reach. Setup is in the installed `Peer/README.md`.
-4. Keep your player name when rejoining a world. Type `status` in the server console to see the connected player count, or `stop` to save and exit.
+## Install or update
+
+1. Extract the Windows ZIP into a fresh writable folder. Keep **Noita Co-op.exe** and **Noita Multiplayer.noitafix** together. GitHub's source archives contain documentation only.
+2. Close any running co-op games and menus. Open **Noita Co-op.exe** from the download. Verify the Steam Noita folder and choose a separate, empty co-op folder. Select **Install co-op**. The launcher builds the private game copy from your Steam files. You don't need Python, Ghidra or a decompilation.
+3. Updating an existing copy? Back up your worlds, check the destination and choose **Update co-op**. **Open co-op** keeps the old version. Use the installed **Noita Co-op.exe** for future sessions.
+
+## Play together
+
+- **Host** — Select **Host → Campaign → New world**, choose **Vanilla** and set your player name. For a friend in another home, set **Who can join → Internet via UPnP**, then **Host & play**. Wait for router confirmation and use **Copy internet link**. Share that private link only with your friend.
+- **Guest** — Open **Join**, paste the entire link, pick a different name and select **Join world**. Keep the same name when reconnecting. Only the host needs an inbound connection.
+- **Other connections** — **This computer** is local only. On the same network choose **LAN or direct IP** and use the host's LAN address. The default port is **TCP 43121**. If UPnP cannot reach the host through the router, use a shared private network or a reachable direct address. The installed README explains connection options.
+- **End the session** — The host uses **Save & stop**. World saves live in `Instances\Worlds`, and player data lives in `Instances\Players`. Keep those folders before removing a separate co-op installation.
 
 ## What to test
 
-Start with vanilla. Try moving independently, firing the starting wand while your friend watches, digging through the same terrain, and reconnecting with the same name. If something differs between the two screens, note the time, which player performed the action, your connection method and what each player saw.
+Try the starting wand, break terrain while your friend watches, walk into the Mines separately and rejoin using the same name. If something differs, note the time, area, action, connection type and what each player saw. Keep private links, addresses, join codes and raw logs out of public reports.
 
-On one Windows PC, the packaged server and two separate game clients passed direct-IP, WebRTC and private-relay checks. The returning client recovered the same character. A direct-IP reconnect also recovered a previous terrain edit. Two-home internet play is the next test. Dense effects can reach different screens on different frames. One movement check failed with the original 13 Workshop mods enabled.
+The packaged installer, local hosting, movement, friendly fire, mod matching and save/restart have local test coverage. Two PCs over the internet are the next test. Terrain and effects can still differ briefly. Larger parties, distant travel, Arena and modded play remain experimental.
 
-## Saves and removal
+## Files and credits
 
-Server saves are under `Instances/Worlds` in the co-op installation. Back up that folder before removing a world. For a clean uninstall, stop the server, close the clients, keep any saves you want, and remove the separate co-op folder.
+The launcher is unsigned. Check the SHA-256 values on the [release page](https://github.com/ashtonkstehenson-ui/Noita-Coop-Playtest/releases/tag/v0.1.0-playtest.2) before opening it. Keep Windows security protections on.
 
-Noita and the Falling Everything engine are by Nolla Games. This independent playtest was developed with OpenAI Codex. The peer transport uses aiortc and aiohttp. The recompiler uses iced-x86. [Third-party notices](THIRD-PARTY-NOTICES.txt)
+Noita and the Falling Everything engine are by Nolla Games. This independent playtest was developed with OpenAI Codex. The peer transport uses aiortc and aiohttp. The installer uses iced-x86. [Third-party notices](THIRD-PARTY-NOTICES.txt)
